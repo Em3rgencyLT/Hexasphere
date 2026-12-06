@@ -69,7 +69,7 @@ namespace Code.Hexasphere
         private void BuildFaces(List<Face> icosahedronFaces)
         {
             List<Vector3> polygonPoints = icosahedronFaces.Select(face => Vector3.Lerp(_center.Position, face.GetCenter().Position, _size)).ToList();
-            polygonPoints.ForEach(pos => _points.Add(new Point(pos).ProjectToSphere(_radius, 0.5f)));
+            polygonPoints.ForEach(pos => _points.Add(new Point(pos).ProjectToSphere(_radius, 1f)));
             _faces.Add(new Face(_points[0], _points[1], _points[2]));
             _faces.Add(new Face(_points[0], _points[2], _points[3]));
             _faces.Add(new Face(_points[0], _points[3], _points[4]));
